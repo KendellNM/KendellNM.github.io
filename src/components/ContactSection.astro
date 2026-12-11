@@ -1,6 +1,8 @@
-<section class="contact-section" id="contacto" aria-labelledby="contact-title"><div class="shell contact-inner"><p class="section-kicker"><span class="kicker-line"></span> 03 / CONTACTO</p><div class="contact-main"><div><h2 id="contact-title">¿Construimos<br /><em>algo juntos?</em></h2><p>Busco prácticas de desarrollo. Si algo de lo que ves conecta con lo que necesitan, escríbeme.</p><p class="contact-links"><a href="mailto:kendellsnm@gmail.com">kendellsnm@gmail.com</a> · <a href="https://www.linkedin.com/in/kendell-norabuena-436888393/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="/CV_Norabuena_Kendell.pdf" download>Descargar CV</a></p><form class="contact-form" id="contact-form" novalidate><input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" /><label>Nombre<input type="text" name="name" required autocomplete="name" /></label><label>Correo<input type="email" name="email" required autocomplete="email" /></label><label>Mensaje<textarea name="message" rows="4" required></textarea></label><button class="button button-primary" type="submit">Enviar mensaje</button><p class="form-status" role="status" aria-live="polite"></p></form></div><a class="contact-cta" href="https://github.com/KendellNM" target="_blank" rel="noopener noreferrer" aria-label="Ver perfil de Kendell en GitHub"><span>ENCUÉNTRAME EN GITHUB</span><b aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></b></a></div></div></section>
+<section class="contact-section" id="contacto" aria-labelledby="contact-title"><div class="shell contact-inner"><p class="section-kicker"><span class="kicker-line"></span> 03 / CONTACTO</p><div class="contact-main"><div><h2 id="contact-title">¿Construimos<br /><em>algo juntos?</em></h2><p>Busco prácticas de desarrollo. Si algo de lo que ves conecta con lo que necesitan, escríbeme.</p><p class="contact-links"><a id="mail-link" href="#contacto" data-u="kendellsnm" data-d="gmail.com">Correo</a> · <a href="https://www.linkedin.com/in/kendell-norabuena-436888393/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="/CV_Norabuena_Kendell.pdf" download>Descargar CV</a></p><form class="contact-form" id="contact-form" novalidate><input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true" /><label>Nombre<input type="text" name="name" required autocomplete="name" /></label><label>Correo<input type="email" name="email" required autocomplete="email" /></label><label>Mensaje<textarea name="message" rows="4" required></textarea></label><button class="button button-primary" type="submit">Enviar mensaje</button><p class="form-status" role="status" aria-live="polite"></p></form></div><a class="contact-cta" href="https://github.com/KendellNM" target="_blank" rel="noopener noreferrer" aria-label="Ver perfil de Kendell en GitHub"><span>ENCUÉNTRAME EN GITHUB</span><b aria-hidden="true"><svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg></b></a></div></div></section>
 
 <script>
+  const ml = document.querySelector<HTMLAnchorElement>('#mail-link');
+  if (ml) { const a = `${ml.dataset.u}@${ml.dataset.d}`; ml.href = `mailto:${a}`; ml.textContent = a; }
   const form = document.querySelector<HTMLFormElement>('#contact-form');
   form?.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -15,9 +17,9 @@
     }
     if (firstBad) { firstBad.focus(); return; }
     const data = Object.fromEntries(new FormData(form));
-    btn.disabled = true; status.textContent = 'Enviando… puede tardar hasta 30 segundos.';
+    btn.disabled = true; status.textContent = 'Enviando…';
     try {
-      const r = await fetch('https://formsubmit.co/ajax/kendellsnm@gmail.com', {
+      const r = await fetch('https://formsubmit.co/ajax/a8a36d17398f9748cf1de99d894a2bc5', {
         method: 'POST',
         signal: AbortSignal.timeout(30000),
         headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -28,7 +30,7 @@
       form.reset();
       status.textContent = '¡Mensaje enviado! Te llegará una confirmación a tu correo.';
     } catch {
-      status.textContent = 'No se pudo enviar. Escríbeme a kendellsnm@gmail.com.';
+      status.textContent = 'No se pudo enviar. Intenta de nuevo en unos minutos o escríbeme por LinkedIn.';
     }
     btn.disabled = false;
   });
