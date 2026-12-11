@@ -43,17 +43,6 @@ export const projects: Project[] = [
   },
   {
     number: '03',
-    title: 'FEDAD',
-    eyebrow: 'Backend · Microservicios',
-    description: 'Servicios de usuarios, prácticas y notificaciones. El frontend incluido es TyBot.',
-    stack: ['Java', 'Spring Boot', 'Spring Cloud', 'Eureka', 'Keycloak', 'PostgreSQL', 'MySQL', 'Redis', 'Kafka'],
-    category: 'fullstack',
-    visual: 'network',
-    visualLabel: 'FEDAD',
-    links: [],
-  },
-  {
-    number: '04',
     title: 'Horarios Universitarios',
     eyebrow: 'Automatización · Educación',
     description: 'Generación de horarios y asignación de aulas para reducir el trabajo manual de planificación académica.',
@@ -65,7 +54,7 @@ export const projects: Project[] = [
     links: [],
   },
   {
-    number: '05',
+    number: '04',
     title: 'Proyecto Cloud ISUR',
     eyebrow: 'Infraestructura · Cloud',
     description: 'Caso académico (empresa ficticia). Landing de ISUR con un despliegue en S3 y CloudFront definido en Terraform. El repositorio documenta la arquitectura híbrida del proyecto.',
