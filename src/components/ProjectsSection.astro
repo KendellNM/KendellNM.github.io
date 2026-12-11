@@ -22,7 +22,7 @@ import ProjectCard from './ProjectCard.astro';
     </div>
     <div class="more-projects">
       <div class="more-heading"><span>OTROS PROYECTOS</span><span>EXPLORACIONES / {String(moreProjects.length).padStart(2, '0')}</span></div>
-      {moreProjects.map((project) => { const Tag = project.href ? 'a' : 'div'; return <Tag class="more-row" href={project.href} target={project.href ? '_blank' : undefined} rel={project.href ? 'noopener noreferrer' : undefined}><span class="more-type">{project.type}</span><span class="more-title">{project.title}</span><span class="more-desc">{project.description}</span><span class="more-arrow" aria-hidden="true">{project.href ? '↗' : ''}</span></Tag>; })}
+      {moreProjects.map((project) => { const Tag = project.href ? 'a' : 'div'; return <Tag class="more-row" href={project.href} target={project.href ? '_blank' : undefined} rel={project.href ? 'noopener noreferrer' : undefined}><span class="more-type">{project.type}</span><span class="more-title">{project.title}</span><span class="more-desc">{project.description}</span><span class="more-arrow" aria-hidden="true">{project.href ? <Fragment set:html={'<svg class="ico" viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9"/></svg>'} /> : ''}</span></Tag>; })}
     </div>
   </div>
 </section>
