@@ -18,6 +18,7 @@ const { project } = Astro.props;
         {project.stack.map((tech) => <TechnologyTag tech={tech} />)}
       </div>
       <div class="project-links">
+        {project.links.length === 0 && <span>Código privado · solo capturas</span>}
         {project.links.map((link) => (
           <a href={link.href} target="_blank" rel="noopener noreferrer">
             {link.label} <span aria-hidden="true">↗</span>

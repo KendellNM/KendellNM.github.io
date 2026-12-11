@@ -24,7 +24,7 @@ export const projects: Project[] = [
     visual: 'dashboard',
     image: '/images/projects/amigos-de-esperanza.jpg',
     imageAlt: 'Panel de Misión de Amigos de Esperanza con datos de prueba',
-    links: [{ label: 'Ver repositorio', href: 'https://github.com/KendellNM/Sistema-amigos-de-esperanza' }],
+    links: [],
   },
   {
     number: '02',
@@ -50,10 +50,7 @@ export const projects: Project[] = [
     category: 'fullstack',
     visual: 'network',
     visualLabel: 'FEDAD',
-    links: [
-      { label: 'Backend', href: 'https://github.com/KendellNM/Proyecto-FEDAD' },
-      { label: 'Frontend TyBot', href: 'https://github.com/KendellNM/fronted-fedad' },
-    ],
+    links: [],
   },
   {
     number: '04',
@@ -65,10 +62,7 @@ export const projects: Project[] = [
     visual: 'schedule',
     image: '/images/projects/horarios.jpg',
     imageAlt: 'Panel de gestión de aulas, laboratorios y auditorios del sistema Orbix',
-    links: [
-      { label: 'Backend', href: 'https://github.com/KendellNM/P-HorariosBackend' },
-      { label: 'Frontend', href: 'https://github.com/KendellNM/P-HorarioFrontend' },
-    ],
+    links: [],
   },
   {
     number: '05',
@@ -82,43 +76,24 @@ export const projects: Project[] = [
     imageAlt: 'Página de inicio de ISUR con un ejemplo de despliegue en la nube',
     links: [
       { label: 'Código de la landing', href: 'https://github.com/KendellNM/ISUR' },
-      { label: 'Infraestructura', href: 'https://github.com/KendellNM/cloud-computing' },
     ],
-  },
-  {
-    number: '06',
-    title: 'Gestión de Alpacas',
-    eyebrow: 'Android · API',
-    description: 'Aplicación Android conectada a una API para gestionar ganaderos, alpacas y solicitudes desde un mismo sistema.',
-    stack: ['Kotlin', 'FastAPI', 'PostgreSQL', 'Jetpack Compose', 'Room'],
-    category: 'mobile',
-    visual: 'mobile',
-    image: '/images/projects/alpacas-inicio.jpg',
-    imageAlt: 'Pantalla de inicio de Gestión de Alpacas con tareas pendientes',
-    secondaryImage: {
-      src: '/images/projects/alpacas-registro.jpg',
-      alt: 'Pantalla Mis Alpacas con el recuento por raza de adultos y crías',
-    },
-    links: [
-      { label: 'Backend', href: 'https://github.com/KendellNM/Proyecto-Alpacas' },
-      { label: 'App Android', href: 'https://github.com/KendellNM/Alpacas-Frontend' },
-    ],
-  },
-  {
-    number: '07',
-    title: 'Aprendizaje Federado',
-    eyebrow: 'Simulación · Investigación',
-    description: 'Simulación para evaluar cómo cambia el desempeño de una red distribuida cuando algunos nodos fallan.',
-    stack: ['Python', 'PyTorch', 'Flower', 'YOLO', 'NetworkX'],
-    category: 'cloud-data',
-    visual: 'federated',
-    image: '/images/projects/aprendizaje-federado.png',
-    imageAlt: 'Visualización final de la red P2P tras los fallos y la reconfiguración',
-    links: [{ label: 'Ver repositorio', href: 'https://github.com/KendellNM/Federado' }],
   },
 ];
 
-export const moreProjects = [
+export const moreProjects: { title: string; description: string; href?: string; type: string; stack: string[] }[] = [
+  {
+    title: 'Gestión de Alpacas',
+    description: 'App Android (Kotlin, Jetpack Compose) con API en FastAPI y PostgreSQL para gestionar ganaderos y alpacas.',
+    href: 'https://github.com/KendellNM/Alpacas-Frontend',
+    type: 'MOBILE',
+    stack: ['Kotlin', 'FastAPI', 'PostgreSQL'],
+  },
+  {
+    title: 'Aprendizaje Federado',
+    description: 'Simulación en Python (PyTorch, Flower, YOLO) del desempeño de una red distribuida cuando algunos nodos fallan. Repositorio privado.',
+    type: 'INVESTIGACIÓN',
+    stack: ['Python', 'PyTorch', 'Flower'],
+  },
   {
     title: 'Odoo para ISUR',
     description: 'Personalización de Odoo con módulos propios, seguridad por áreas y dashboards.',
