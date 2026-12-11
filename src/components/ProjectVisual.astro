@@ -1,0 +1,27 @@
+---
+import type { Project } from '../data/projects';
+interface Props { project: Project }
+const { project } = Astro.props;
+---
+
+<div class:list={['project-visual', `visual-${project.visual}`, { 'has-screenshot': project.image, 'has-screenshot-pair': project.secondaryImage }]} aria-hidden={project.image ? undefined : 'true'}>
+  {project.image ? (
+    <>
+      <img class="project-screenshot" src={project.image} alt={project.imageAlt ?? project.title} loading="lazy" decoding="async" />
+      {project.secondaryImage && (
+        <img class="project-screenshot" src={project.secondaryImage.src} alt={project.secondaryImage.alt} loading="lazy" decoding="async" />
+      )}
+    </>
+  ) : (
+    <>
+      <span class="visual-index">PROJECT_{project.number}</span>
+      {project.visual === 'schedule' && <div class="schedule-ui"><div class="schedule-top"><i></i><i></i><i></i><span>HORARIOS / 2026</span></div><div class="schedule-columns"><div class="schedule-times"><span>08:00</span><span>10:00</span><span>12:00</span><span>14:00</span></div><div class="schedule-blocks"><b>MATEMÁTICA</b><b>LABORATORIO</b><b>FÍSICA</b><b>PROGRAMACIÓN</b></div></div></div>}
+      {project.visual === 'dashboard' && <div class="dashboard-ui"><div class="dash-side"><i></i><i></i><i></i><i></i></div><div class="dash-content"><div class="dash-title"></div><div class="dash-stats"><b><i></i><i></i></b><b><i></i><i></i></b></div><div class="dash-chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>}
+      {project.visual === 'mobile' && <div class="mobile-ui"><div class="phone-speaker"></div><div class="phone-title">ALPACAS <span>↗</span></div><div class="alpaca-shape"><span></span></div><div class="phone-lines"><i></i><i></i></div><div class="phone-tabs"><i></i><i></i><i></i></div></div>}
+      {project.visual === 'network' && <div class="network-ui"><span class="net-node net-center">{project.visualLabel ?? project.title}</span><span class="net-node net-a">API</span><span class="net-node net-b">AUTH</span><span class="net-node net-c">DATA</span><span class="net-node net-d">SERVICES</span><svg viewBox="0 0 400 240" preserveAspectRatio="none"><path d="M200 120 L84 54 M200 120 L310 45 M200 120 L86 202 M200 120 L320 193" /></svg></div>}
+      {project.visual === 'workflow' && <div class="workflow-ui"><div class="workflow-top"><span>FLUJO DE PRÁCTICAS</span><b>01 — 03</b></div><div class="workflow-track"><div class="workflow-step done"><i>✓</i><b>Solicitud</b><small>Estudiante</small></div><span class="workflow-connector done"></span><div class="workflow-step current"><i>2</i><b>Revisión</b><small>Coordinación</small></div><span class="workflow-connector"></span><div class="workflow-step"><i>3</i><b>Aprobación</b><small>Secretaría</small></div></div><div class="workflow-footer"><span>ESTADO</span><b>En revisión</b><span>EMPRESA Y TUTOR</span></div></div>}
+      {project.visual === 'cloud' && <div class="cloud-ui"><div class="cloud-main">☁</div><div class="cloud-lines"><span></span><span></span><span></span></div><div class="cloud-nodes"><b>VPC</b><b>EC2</b><b>DB</b></div><div class="cloud-code">resource "aws_" {'{'}</div></div>}
+      {project.visual === 'federated' && <div class="federated-ui"><div class="fed-rings"></div><div class="fed-core">ML</div><span class="fed-node fn-1"></span><span class="fed-node fn-2"></span><span class="fed-node fn-3"></span><span class="fed-node fn-4"></span><span class="fed-node fn-5"></span><div class="fed-caption">NODE STATUS: <b>04 / 05</b></div></div>}
+    </>
+  )}
+</div>

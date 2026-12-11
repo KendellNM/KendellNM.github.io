@@ -1,0 +1,51 @@
+---
+import { projects, moreProjects } from '../data/projects';
+import ProjectCard from './ProjectCard.astro';
+---
+
+<section class="work-section" id="proyectos" aria-labelledby="projects-title">
+  <div class="shell">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker"><span class="kicker-line"></span> 01 / TRABAJO SELECCIONADO</p>
+        <h2 id="projects-title">Proyectos <em>destacados</em><span class="period">.</span></h2>
+      </div>
+      <p>De la idea a la implementación: productos, plataformas y experimentos técnicos.</p>
+    </div>
+    <div class="filters" role="group" aria-label="Filtrar proyectos">
+      <button class="filter active" type="button" data-filter="all" aria-pressed="true">Todos <span>{String(projects.length).padStart(2, '0')}</span></button>
+      <button class="filter" type="button" data-filter="fullstack" aria-pressed="false">Web y sistemas</button>
+      <button class="filter" type="button" data-filter="mobile" aria-pressed="false">Mobile</button>
+      <button class="filter" type="button" data-filter="cloud-data" aria-pressed="false">Cloud y datos</button>
+    </div>
+    <div class="project-grid">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+    <div class="more-projects">
+      <div class="more-heading"><span>OTROS PROYECTOS</span><span>EXPLORACIONES / {String(moreProjects.length).padStart(2, '0')}</span></div>
+      {moreProjects.map((project) => <a class="more-row" href={project.href} target="_blank" rel="noopener noreferrer"><span class="more-type">{project.type}</span><span class="more-title">{project.title}</span><span class="more-desc">{project.description}</span><span class="more-arrow" aria-hidden="true">↗</span></a>)}
+    </div>
+  </div>
+</section>
+
+<script>
+  const section = document.querySelector('#proyectos');
+  if (section) {
+    const buttons = section.querySelectorAll<HTMLButtonElement>('.filter');
+    const cards = section.querySelectorAll<HTMLElement>('.project-card');
+
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        const filter = button.dataset.filter;
+        for (const item of buttons) {
+          const selected = item === button;
+          item.classList.toggle('active', selected);
+          item.setAttribute('aria-pressed', String(selected));
+        }
+        for (const card of cards) {
+          card.hidden = filter !== 'all' && card.dataset.category !== filter;
+        }
+      });
+    }
+  }
+</script>

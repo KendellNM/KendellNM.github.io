@@ -1,0 +1,17 @@
+---
+import PortfolioLayout from '../layouts/PortfolioLayout.astro';
+import Hero from '../components/Hero.astro';
+import ProjectsSection from '../components/ProjectsSection.astro';
+import AboutSection from '../components/AboutSection.astro';
+import ContactSection from '../components/ContactSection.astro';
+
+const title = 'Kendell — Desarrollo de software';
+const description = 'Portafolio de Kendell: aplicaciones web y móviles, sistemas distribuidos e infraestructura en la nube.';
+---
+
+<PortfolioLayout title={title} description={description}>
+  <Hero />
+  <ProjectsSection />
+  <AboutSection />
+  <ContactSection />
+</PortfolioLayout>

@@ -1,0 +1,109 @@
+---
+import * as SimpleIcons from 'simple-icons';
+
+interface Props { tech: string }
+const { tech } = Astro.props;
+
+const iconAliases: Record<string, string> = {
+  java: 'siOpenjdk',
+  spring: 'siSpring',
+  springboot: 'siSpringboot',
+  springcloud: 'siSpring',
+  springdatajpa: 'siSpring',
+  postgresql: 'siPostgresql',
+  react: 'siReact',
+  laravel: 'siLaravel',
+  kotlin: 'siKotlin',
+  fastapi: 'siFastapi',
+  keycloak: 'siKeycloak',
+  amazonaws: 'siAmazonwebservices',
+  terraform: 'siTerraform',
+  python: 'siPython',
+  rust: 'siRust',
+  redis: 'siRedis',
+  mysql: 'siMysql',
+  inertia: 'siInertia',
+  pytorch: 'siPytorch',
+  flower: 'siFlower',
+  yolo: 'siYolo',
+  cloudflare: 'siCloudflare',
+};
+const techIcon = (key?: string) => {
+  const exportName = key ? iconAliases[key] : undefined;
+  return exportName ? SimpleIcons[exportName as keyof typeof SimpleIcons] as { path: string; title: string; hex: string } | undefined : undefined;
+};
+const techKeyByName: Record<string, string> = {
+  java: 'java',
+  'spring boot': 'springboot',
+  'spring cloud': 'springcloud',
+  'spring data jpa': 'springdatajpa',
+  postgresql: 'postgresql',
+  rust: 'rust',
+  react: 'react',
+  typescript: 'typescript',
+  laravel: 'laravel',
+  php: 'php',
+  'tailwind css': 'tailwind',
+  'inertia.js': 'inertia',
+  kotlin: 'kotlin',
+  fastapi: 'fastapi',
+  'jetpack compose': 'compose',
+  room: 'room',
+  eureka: 'eureka',
+  keycloak: 'keycloak',
+  mysql: 'mysql',
+  redis: 'redis',
+  kafka: 'kafka',
+  aws: 'amazonaws',
+  azure: 'azure',
+  oci: 'oracle',
+  cloudflare: 'cloudflare',
+  'terraform / hcl': 'terraform',
+  python: 'python',
+  pytorch: 'pytorch',
+  flower: 'flower',
+  yolo: 'yolo',
+  networkx: 'networkx',
+};
+const techKeyForName = (name: string) => {
+  const normalizedName = name.toLowerCase().trim().replace(/\s+\d+(?:\.\d+)*$/, '');
+  return techKeyByName[normalizedName];
+};
+const deviconAliases: Record<string, string> = {
+  java: 'devicon-java-plain colored',
+  spring: 'devicon-spring-original colored',
+  postgresql: 'devicon-postgresql-plain colored',
+  react: 'devicon-react-original colored',
+  laravel: 'devicon-laravel-original colored',
+  kotlin: 'devicon-kotlin-plain colored',
+  fastapi: 'devicon-fastapi-plain colored',
+  python: 'devicon-python-plain colored',
+  rust: 'devicon-rust-plain colored',
+  terraform: 'devicon-terraform-plain colored',
+  amazonaws: 'devicon-amazonwebservices-plain colored',
+  typescript: 'devicon-typescript-plain colored',
+  php: 'devicon-php-plain colored',
+  tailwind: 'devicon-tailwindcss-original colored',
+  compose: 'devicon-jetpackcompose-plain colored',
+  azure: 'devicon-azure-plain colored',
+  oracle: 'devicon-oracle-original colored',
+  cloudflare: 'devicon-cloudflare-plain colored',
+  networkx: 'devicon-networkx-plain colored',
+  mysql: 'devicon-mysql-original colored',
+  redis: 'devicon-redis-plain colored',
+};
+const techIconClass = (key?: string) => key ? deviconAliases[key] : undefined;
+const iconKey = techKeyForName(tech);
+const coloredClass = techIconClass(iconKey);
+const icon = coloredClass ? undefined : techIcon(iconKey);
+---
+
+<span>
+  {coloredClass ? (
+    <i class={`devicon ${coloredClass}`} aria-hidden="true"></i>
+  ) : icon && (
+    <svg viewBox="0 0 24 24" role="img" aria-label={icon.title} style={`color:#${icon.hex}`}>
+      <path d={icon.path} />
+    </svg>
+  )}{tech}
+</span>
