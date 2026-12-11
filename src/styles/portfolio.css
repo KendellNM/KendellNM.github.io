@@ -1317,6 +1317,10 @@ button {
   }
   .about-section {
     gap: 45px;
+    padding-block: 78px 66px;
+  }
+  .work-section {
+    padding-block: 70px 85px;
   }
   .more-row {
     grid-template-columns: 100px 1fr 1fr 30px;
@@ -1407,17 +1411,23 @@ button {
     font-size: 8px;
   }
   .work-section {
-    padding: 75px 0 85px;
+    padding: 42px 0 56px;
   }
   .section-heading {
     display: block;
-    margin-bottom: 28px;
+    margin-bottom: 22px;
   }
   .section-heading h2,.about-section h2 {
     font-size: clamp(44px,9vw,66px);
   }
+  .work-section .section-kicker,.about-section .section-kicker {
+    margin-bottom: 16px;
+  }
   .section-heading>p {
-    margin-top: 20px;
+    margin-top: 14px;
+  }
+  .filters {
+    margin-bottom: 22px;
   }
   .project-grid {
     grid-template-columns: 1fr;
@@ -1429,28 +1439,48 @@ button {
     min-height: 0;
   }
   .more-projects {
-    margin-top: 65px;
+    margin-top: 42px;
   }
   .more-row {
-    grid-template-columns: 75px 1fr 25px;
-    gap: 10px;
+    grid-template-columns: minmax(0,1fr) 24px;
+    align-items: start;
+    column-gap: 12px;
+    row-gap: 4px;
+    padding: 15px 4px;
+  }
+  .more-row:hover {
+    padding-left: 4px;
+  }
+  .more-type,.more-title,.more-desc {
+    grid-column: 1;
   }
   .more-desc {
-    display: none;
+    line-height: 1.5;
   }
   .more-title {
     font-size: 19px;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+  }
+  .more-arrow {
+    grid-column: 2;
+    grid-row: 2;
+    line-height: 1;
   }
   .about-section {
     display: block;
-    padding-top: 80px;
-    padding-bottom: 90px;
+    padding-top: 50px;
+    padding-bottom: 36px;
   }
   .about-content {
-    padding-top: 30px;
+    padding-top: 20px;
   }
   .about-content p {
     font-size: 16px;
+    margin-bottom: 16px;
+  }
+  .about-pills {
+    margin-top: 20px;
   }
   .contact-section {
     padding: 75px 0;
@@ -1526,6 +1556,15 @@ button {
   .project-visual {
     height: 215px;
   }
+  .filters {
+    gap: 6px;
+  }
+  .filter {
+    padding-inline: 10px;
+  }
+  .filter span {
+    margin-left: 4px;
+  }
   .schedule-ui {
     width: 83%;
     height: 180px;
@@ -1548,6 +1587,9 @@ button {
   }
   .contact-main {
     display: block;
+  }
+  .contact-section h2 {
+    font-size: clamp(38px,11vw,54px);
   }
   .contact-cta {
     margin-top: 35px;
