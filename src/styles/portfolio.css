@@ -2441,3 +2441,4 @@ body {
 .form-status{margin:0;font-size:14px;color:#373c38;min-height:1.2em}
 .hero-actions .button{justify-content:center;gap:10px;white-space:nowrap}
 .hero-actions .button .ico{width:17px;height:17px;margin:0}
+.contact-form [aria-invalid="true"]{border-color:#b3261e;outline:2px solid #b3261e33}

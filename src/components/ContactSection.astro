@@ -6,7 +6,14 @@
     e.preventDefault();
     const status = form.querySelector('.form-status')!;
     const btn = form.querySelector('button')!;
-    if (!form.checkValidity()) { status.textContent = 'Completa nombre, correo y mensaje.'; return; }
+    const msgs: Record<string, string> = { name: 'Escribe tu nombre.', email: 'Escribe un correo válido, por ejemplo nombre@correo.com.', message: 'Escribe tu mensaje.' };
+    let firstBad: HTMLElement | null = null;
+    for (const f of form.querySelectorAll<HTMLInputElement>('[name=name],[name=email],[name=message]')) {
+      const bad = !f.value.trim() || (f.name === 'email' && !f.checkValidity());
+      f.setAttribute('aria-invalid', String(bad));
+      if (bad && !firstBad) { firstBad = f; status.textContent = msgs[f.name]; }
+    }
+    if (firstBad) { firstBad.focus(); return; }
     const data = Object.fromEntries(new FormData(form));
     btn.disabled = true; status.textContent = 'Enviando…';
     try {
